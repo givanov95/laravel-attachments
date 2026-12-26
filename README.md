@@ -171,6 +171,18 @@ To keep an extension that is not on the list, add it explicitly in `config/attac
 
 Entries are case-insensitive, a leading dot is ignored (`'.SVG'` works), and invalid values are skipped.
 
+## Pruning
+
+Deleting an attachment is a soft delete: the row and the physical file stay. `php artisan attachments:prune` permanently deletes what was soft-deleted more than `prune_days` (30) days ago; override it per run with `--days=`. The package does not schedule the command.
+
+To keep the removed attachments of some models for good, for example because an audit log refers to them, list the models in `config/attachments.php`:
+
+```php
+'prune_except' => [App\Models\Invoice::class],
+```
+
+They are kept also when the parent record itself is deleted. `['*']` keeps the attachments of every model. `forceDelete()` on an attachment still removes it.
+
 ## Development
 
 ```bash

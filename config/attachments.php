@@ -79,4 +79,17 @@ return [
     |
     */
     'prune_days' => (int) env('ATTACHMENTS_PRUNE_DAYS', 30),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Never pruned
+    |--------------------------------------------------------------------------
+    |
+    | Parent models whose soft-deleted files/images `attachments:prune` leaves
+    | alone, rows and physical files, e.g. [App\Models\Invoice::class]. A
+    | morph map alias works too. Use ['*'] to keep the attachments of every
+    | model: the command then deletes nothing.
+    |
+    */
+    'prune_except' => [],
 ];

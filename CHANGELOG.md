@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
+### Added
+- `attachments.prune_except` config (default `[]`): parent models whose soft-deleted files and images `attachments:prune` never deletes, also when the parent itself is gone. `['*']` keeps the attachments of every model. Without it nothing changes.
+
 ## [1.4.1] - 2026-11-03
 
 ### Fixed
